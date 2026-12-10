@@ -1,0 +1,8 @@
+00:00 +0: loading R:/моб 5/atelier_widgets/test/atelier_test.dart
+00:00 +0: state validates updates and tracks totals and favorites
+00:00 +1: button renders, invokes callback and disables during loading
+00:01 +2: profile renders both layouts
+00:01 +3: counter reaches its maximum and blocks an extra increment
+00:02 +4: product zoom opens and favorite can be toggled by swipe
+00:02 +5: catalog, favorite filter and cart share app state
+00:07 +6: All tests passed!
