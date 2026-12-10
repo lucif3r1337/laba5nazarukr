@@ -55,3 +55,5 @@ flutter build apk --debug
 - Успішно зібрано Flutter Web і debug APK. На емуляторі Android 15 відкрито вітрину, каталог, кошик із доданим товаром і профіль.
 - Скриншоти — [вітрина](docs/01-showcase.png), [каталог](docs/02-catalog.png), [кошик](docs/03-cart.png), [профіль](docs/04-profile.png).
 - Частота кадрів не вимірювалася. Інструкція вище пояснює, як провести профілювання.
+
+OpenAi Codex was used to create a video demonstration.
