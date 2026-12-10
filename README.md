@@ -41,7 +41,19 @@ flutter build apk --debug
 - [Архітектура, потоки стану й mock-контракт](docs/architecture.md) та [Draw.io](docs/architecture.drawio).
 - [Дизайн-система](docs/design-system.md) та [SVG для імпорту](docs/design-system.svg).
 
-Проєкт збережено локально. Публічні посилання на хостинг, редактор дизайну та відео в цій копії відсутні. Для демонстрації передбачено сценарій наживо.
+## Комплект для здачі
+
+| Артефакт | Посилання |
+|---|---|
+| DEL-1. Код та історія Git | [Репозиторій](https://github.com/lucif3r1337/laba5nazarukr) |
+| DEL-2. Інтерактивна вебверсія | [Запустити на GitHub Pages](https://lucif3r1337.github.io/laba5nazarukr/) |
+| Android | [Завантажити APK](https://github.com/lucif3r1337/laba5nazarukr/releases/download/v1.0.0/Stezhka-debug.apk) |
+| DEL-3. Дизайн-система | [Гайд](docs/design-system.md) · [SVG для Figma і Sketch](docs/design-system.svg) |
+| DEL-4. Відеодемонстрація | [Дивитися відео](https://lucif3r1337.github.io/laba5nazarukr/demo.html) |
+| DEL-5. Архітектура | [Схема та контракт](docs/architecture.md) · [Редагований файл Draw.io](docs/architecture.drawio) |
+| Перевірки | [Тести](docs/tests.txt) · [Аналізатор](docs/analyze.txt) · [LCOV](docs/lcov.info) |
+
+Відео опубліковано на GitHub Pages. Доступні [вузька](docs/02-catalog.png) і [широка](docs/06-wide-catalog.png) версії каталогу та [лічильник](docs/05-counter.png) на емуляторі. SVG можна імпортувати у Figma або Sketch. Окремого посилання на файл Figma чи Sketch немає. Частота кадрів у записі не є вимірюванням FPS застосунку.
 
 ## Результати перевірки
 
