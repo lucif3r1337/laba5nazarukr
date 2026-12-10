@@ -27,21 +27,39 @@ class CustomButton extends StatelessWidget {
       mainAxisSize: MainAxisSize.min,
       children: [
         if (isLoading) ...[
-          const SizedBox.square(dimension: 16, child: CircularProgressIndicator(strokeWidth: 2, semanticsLabel: 'Завантаження')),
+          const SizedBox.square(
+            dimension: 16,
+            child: CircularProgressIndicator(
+              strokeWidth: 2,
+              semanticsLabel: 'Завантаження',
+            ),
+          ),
           const SizedBox(width: 8),
-        ] else if (icon != null) ...[icon!, const SizedBox(width: 8)],
+        ] else if (icon != null) ...[
+          icon!,
+          const SizedBox(width: 8),
+        ],
         Flexible(child: Text(text)),
       ],
     );
     return switch (style) {
       CustomButtonStyle.primary => FilledButton(onPressed: press, child: child),
-      CustomButtonStyle.secondary => FilledButton.tonal(onPressed: press, child: child),
-      CustomButtonStyle.danger => FilledButton(
+      CustomButtonStyle.secondary => FilledButton.tonal(
         onPressed: press,
-        style: FilledButton.styleFrom(backgroundColor: colors.error, foregroundColor: colors.onError),
         child: child,
       ),
-      CustomButtonStyle.outline => OutlinedButton(onPressed: press, child: child),
+      CustomButtonStyle.danger => FilledButton(
+        onPressed: press,
+        style: FilledButton.styleFrom(
+          backgroundColor: colors.error,
+          foregroundColor: colors.onError,
+        ),
+        child: child,
+      ),
+      CustomButtonStyle.outline => OutlinedButton(
+        onPressed: press,
+        child: child,
+      ),
     };
   }
 }

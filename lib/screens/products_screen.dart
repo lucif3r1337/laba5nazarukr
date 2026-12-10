@@ -35,24 +35,44 @@ class _ProductsScreenState extends State<ProductsScreen> {
 
   @override
   Widget build(BuildContext context) {
-    final products = demoProducts.where((product) => !_onlyFavorites || widget.state.isFavorite(product)).toList();
+    final products = demoProducts
+        .where((product) => !_onlyFavorites || widget.state.isFavorite(product))
+        .toList();
     return LayoutBuilder(
       builder: (context, constraints) {
-        final columns = constraints.maxWidth >= 760 ? 3 : constraints.maxWidth >= 520 ? 2 : 1;
-        final cardWidth = (constraints.maxWidth - 40 - (columns - 1) * 12) / columns;
+        final columns = constraints.maxWidth >= 760
+            ? 3
+            : constraints.maxWidth >= 520
+            ? 2
+            : 1;
+        final cardWidth =
+            (constraints.maxWidth - 40 - (columns - 1) * 12) / columns;
         return ListView(
           padding: const EdgeInsets.all(20),
           children: [
-            Text('Спорядження', style: Theme.of(context).textTheme.displaySmall),
+            Text(
+              'Спорядження',
+              style: Theme.of(context).textTheme.displaySmall,
+            ),
             const SizedBox(height: 8),
-            const Text('Додавайте товари в обране свайпом або кнопкою з серцем.'),
+            const Text(
+              'Додавайте товари в обране свайпом або кнопкою з серцем.',
+            ),
             const SizedBox(height: 12),
             Wrap(
               spacing: 8,
               runSpacing: 6,
               children: [
-                FilterChip(label: const Text('Лише обране'), selected: _onlyFavorites, onSelected: (value) => setState(() => _onlyFavorites = value)),
-                ActionChip(avatar: const Icon(Icons.refresh), label: const Text('Оновити'), onPressed: _loading ? null : _reload),
+                FilterChip(
+                  label: const Text('Лише обране'),
+                  selected: _onlyFavorites,
+                  onSelected: (value) => setState(() => _onlyFavorites = value),
+                ),
+                ActionChip(
+                  avatar: const Icon(Icons.refresh),
+                  label: const Text('Оновити'),
+                  onPressed: _loading ? null : _reload,
+                ),
               ],
             ),
             const SizedBox(height: 16),
@@ -69,12 +89,17 @@ class _ProductsScreenState extends State<ProductsScreen> {
                       product: product,
                       isLoading: _loading,
                       isFavorite: widget.state.isFavorite(product),
-                      onFavoriteToggle: () => widget.state.toggleFavorite(product),
+                      onFavoriteToggle: () =>
+                          widget.state.toggleFavorite(product),
                       onAddToCart: () {
                         widget.state.addToCart(product);
                         ScaffoldMessenger.of(context)
                           ..hideCurrentSnackBar()
-                          ..showSnackBar(SnackBar(content: Text('${product.name} додано в кошик')));
+                          ..showSnackBar(
+                            SnackBar(
+                              content: Text('${product.name} додано в кошик'),
+                            ),
+                          );
                       },
                     ),
                   ),
@@ -104,7 +129,11 @@ Future<void> showCart(BuildContext context, AppState state) {
               contentPadding: EdgeInsets.zero,
               title: Text(line.key.name),
               subtitle: Text('${line.key.price} ₴ × ${line.value}'),
-              trailing: IconButton(tooltip: 'Видалити одиницю', onPressed: () => state.removeFromCart(line.key), icon: const Icon(Icons.remove_circle_outline)),
+              trailing: IconButton(
+                tooltip: 'Видалити одиницю',
+                onPressed: () => state.removeFromCart(line.key),
+                icon: const Icon(Icons.remove_circle_outline),
+              ),
             ),
           const Divider(),
           Text('Разом: ${state.cartTotal} ₴'),

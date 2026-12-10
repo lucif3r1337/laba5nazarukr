@@ -1,4 +1,5 @@
 import 'package:material_ui/material_ui.dart';
+
 import 'screens/home_screen.dart';
 import 'screens/products_screen.dart';
 import 'screens/profile_screen.dart';
@@ -55,7 +56,10 @@ class _AtelierAppState extends State<AtelierApp> {
             child: IndexedStack(
               index: _tab,
               children: [
-                HomeScreen(user: _state.currentUser, onOpenCatalog: () => _select(1)),
+                HomeScreen(
+                  user: _state.currentUser,
+                  onOpenCatalog: () => _select(1),
+                ),
                 ProductsScreen(state: _state),
                 ProfileScreen(state: _state),
               ],
@@ -66,9 +70,18 @@ class _AtelierAppState extends State<AtelierApp> {
           selectedIndex: _tab,
           onDestinationSelected: _select,
           destinations: const [
-            NavigationDestination(icon: Icon(Icons.widgets_outlined), label: 'Вітрина'),
-            NavigationDestination(icon: Icon(Icons.grid_view), label: 'Каталог'),
-            NavigationDestination(icon: Icon(Icons.person_outline), label: 'Профіль'),
+            NavigationDestination(
+              icon: Icon(Icons.widgets_outlined),
+              label: 'Вітрина',
+            ),
+            NavigationDestination(
+              icon: Icon(Icons.grid_view),
+              label: 'Каталог',
+            ),
+            NavigationDestination(
+              icon: Icon(Icons.person_outline),
+              label: 'Профіль',
+            ),
           ],
         ),
       ),

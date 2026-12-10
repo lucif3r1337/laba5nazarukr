@@ -6,7 +6,11 @@ import '../widgets/custom_button.dart';
 import '../widgets/profile_widget.dart';
 
 class HomeScreen extends StatefulWidget {
-  const HomeScreen({super.key, required this.user, required this.onOpenCatalog});
+  const HomeScreen({
+    super.key,
+    required this.user,
+    required this.onOpenCatalog,
+  });
   final User user;
   final VoidCallback onOpenCatalog;
 
@@ -40,17 +44,31 @@ class _HomeScreenState extends State<HomeScreen> {
       children: [
         Container(
           padding: const EdgeInsets.all(22),
-          decoration: BoxDecoration(color: const Color(0xff203e34), borderRadius: BorderRadius.circular(24)),
+          decoration: BoxDecoration(
+            color: const Color(0xff203e34),
+            borderRadius: BorderRadius.circular(24),
+          ),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               const Icon(Icons.terrain, color: Color(0xffe5eccc), size: 45),
               const SizedBox(height: 10),
-              Text('Стежка', style: theme.textTheme.displaySmall?.copyWith(color: const Color(0xfffcf8e9))),
+              Text(
+                'Стежка',
+                style: theme.textTheme.displaySmall?.copyWith(
+                  color: const Color(0xfffcf8e9),
+                ),
+              ),
               const SizedBox(height: 6),
-              const Text('Вітрина Flutter-компонентів для каталогу спорядження.', style: TextStyle(color: Color(0xffe5eccc))),
+              const Text(
+                'Вітрина Flutter-компонентів для каталогу спорядження.',
+                style: TextStyle(color: Color(0xffe5eccc)),
+              ),
               const SizedBox(height: 16),
-              FilledButton.tonal(onPressed: widget.onOpenCatalog, child: const Text('Перейти до каталогу')),
+              FilledButton.tonal(
+                onPressed: widget.onOpenCatalog,
+                child: const Text('Перейти до каталогу'),
+              ),
             ],
           ),
         ),
@@ -76,12 +94,18 @@ class _HomeScreenState extends State<HomeScreen> {
           runSpacing: 8,
           children: [
             for (final type in types.entries)
-              CustomButton(text: type.value, style: type.key, onPressed: () => _pressed(type.value), isLoading: _loading),
+              CustomButton(
+                text: type.value,
+                style: type.key,
+                onPressed: () => _pressed(type.value),
+                isLoading: _loading,
+              ),
           ],
         ),
         const SizedBox(height: 22),
-        DecoratedBox(
-          decoration: BoxDecoration(color: colors.surfaceContainerHigh, borderRadius: BorderRadius.circular(22)),
+        Material(
+          color: colors.surfaceContainerHigh,
+          borderRadius: BorderRadius.circular(22),
           child: Padding(
             padding: const EdgeInsets.all(16),
             child: Column(
@@ -94,7 +118,11 @@ class _HomeScreenState extends State<HomeScreen> {
                   value: _slow,
                   onChanged: (value) => setState(() => _slow = value),
                 ),
-                AnimatedCounter(initialValue: 2, maxValue: 5, animationDuration: Duration(milliseconds: _slow ? 700 : 290)),
+                AnimatedCounter(
+                  initialValue: 2,
+                  maxValue: 5,
+                  animationDuration: Duration(milliseconds: _slow ? 700 : 290),
+                ),
               ],
             ),
           ),

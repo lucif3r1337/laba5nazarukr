@@ -49,11 +49,18 @@ class _ProductCardState extends State<ProductCard> {
                 top: 6,
                 right: 6,
                 child: IconButton.filledTonal(
-                  tooltip: widget.isFavorite ? 'Прибрати з обраного' : 'Додати в обране',
+                  tooltip: widget.isFavorite
+                      ? 'Прибрати з обраного'
+                      : 'Додати в обране',
                   onPressed: widget.onFavoriteToggle,
                   icon: AnimatedSwitcher(
                     duration: const Duration(milliseconds: 200),
-                    child: Icon(widget.isFavorite ? Icons.favorite : Icons.favorite_border, key: ValueKey(widget.isFavorite)),
+                    child: Icon(
+                      widget.isFavorite
+                          ? Icons.favorite
+                          : Icons.favorite_border,
+                      key: ValueKey(widget.isFavorite),
+                    ),
                   ),
                 ),
               ),
@@ -65,15 +72,27 @@ class _ProductCardState extends State<ProductCard> {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(product.category, style: theme.textTheme.labelMedium),
-                Text(product.name, style: theme.textTheme.titleMedium, maxLines: 1, overflow: TextOverflow.ellipsis),
+                Text(
+                  product.name,
+                  style: theme.textTheme.titleMedium,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                ),
                 Row(
                   children: [
-                    Expanded(child: Text('${product.price} ₴', style: theme.textTheme.titleSmall)),
-                    PressBounce(child: IconButton(
-                      tooltip: 'Додати в кошик',
-                      onPressed: widget.onAddToCart,
-                      icon: const Icon(Icons.add_shopping_cart_outlined),
-                    )),
+                    Expanded(
+                      child: Text(
+                        '${product.price} ₴',
+                        style: theme.textTheme.titleSmall,
+                      ),
+                    ),
+                    PressBounce(
+                      child: IconButton(
+                        tooltip: 'Додати в кошик',
+                        onPressed: widget.onAddToCart,
+                        icon: const Icon(Icons.add_shopping_cart_outlined),
+                      ),
+                    ),
                   ],
                 ),
               ],
@@ -108,10 +127,17 @@ class _ProductCardState extends State<ProductCard> {
           child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
-              InteractiveViewer(maxScale: 4, child: ProductArt(kind: product.kind)),
+              InteractiveViewer(
+                maxScale: 4,
+                child: ProductArt(kind: product.kind),
+              ),
               ListTile(
                 title: Text(product.name),
-                trailing: IconButton(tooltip: 'Закрити', onPressed: () => Navigator.pop(context), icon: const Icon(Icons.close)),
+                trailing: IconButton(
+                  tooltip: 'Закрити',
+                  onPressed: () => Navigator.pop(context),
+                  icon: const Icon(Icons.close),
+                ),
               ),
             ],
           ),
@@ -128,24 +154,51 @@ class ProductArt extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final (background, color, icon) = switch (kind) {
-      ProductKind.bag => (const Color(0xffe1e8c8), const Color(0xff315745), Icons.backpack_outlined),
-      ProductKind.bottle => (const Color(0xfff2d9c8), const Color(0xff944f38), Icons.water_drop_outlined),
-      ProductKind.light => (const Color(0xfff4e6b5), const Color(0xff785d18), Icons.flashlight_on_outlined),
-      ProductKind.notebook => (const Color(0xffdae6e5), const Color(0xff31605d), Icons.menu_book_outlined),
+      ProductKind.bag => (
+        const Color(0xffe1e8c8),
+        const Color(0xff315745),
+        Icons.backpack_outlined,
+      ),
+      ProductKind.bottle => (
+        const Color(0xfff2d9c8),
+        const Color(0xff944f38),
+        Icons.water_drop_outlined,
+      ),
+      ProductKind.light => (
+        const Color(0xfff4e6b5),
+        const Color(0xff785d18),
+        Icons.flashlight_on_outlined,
+      ),
+      ProductKind.notebook => (
+        const Color(0xffdae6e5),
+        const Color(0xff31605d),
+        Icons.menu_book_outlined,
+      ),
     };
     return AspectRatio(
       aspectRatio: 1.48,
       child: DecoratedBox(
         decoration: BoxDecoration(
-          gradient: RadialGradient(colors: [Colors.white, background], radius: 1.15, center: const Alignment(-.38, -.6)),
+          gradient: RadialGradient(
+            colors: [Colors.white, background],
+            radius: 1.15,
+            center: const Alignment(-.38, -.6),
+          ),
         ),
         child: LayoutBuilder(
           builder: (context, constraints) => Center(
             child: Container(
               width: constraints.biggest.shortestSide * .65,
               height: constraints.biggest.shortestSide * .65,
-              decoration: BoxDecoration(shape: BoxShape.circle, color: color.withValues(alpha: .08)),
-              child: Icon(icon, color: color, size: constraints.biggest.shortestSide * .40),
+              decoration: BoxDecoration(
+                shape: BoxShape.circle,
+                color: color.withValues(alpha: .08),
+              ),
+              child: Icon(
+                icon,
+                color: color,
+                size: constraints.biggest.shortestSide * .40,
+              ),
             ),
           ),
         ),
@@ -160,13 +213,17 @@ class _ProductSkeleton extends StatefulWidget {
   State<_ProductSkeleton> createState() => _ProductSkeletonState();
 }
 
-class _ProductSkeletonState extends State<_ProductSkeleton> with SingleTickerProviderStateMixin {
+class _ProductSkeletonState extends State<_ProductSkeleton>
+    with SingleTickerProviderStateMixin {
   late final AnimationController _shimmer;
 
   @override
   void initState() {
     super.initState();
-    _shimmer = AnimationController(vsync: this, duration: const Duration(milliseconds: 950));
+    _shimmer = AnimationController(
+      vsync: this,
+      duration: const Duration(milliseconds: 950),
+    );
   }
 
   @override
@@ -196,7 +253,11 @@ class _ProductSkeletonState extends State<_ProductSkeleton> with SingleTickerPro
           decoration: BoxDecoration(
             borderRadius: BorderRadius.circular(16),
             gradient: LinearGradient(
-              colors: [colors.surfaceContainerHighest, colors.surface, colors.surfaceContainerHighest],
+              colors: [
+                colors.surfaceContainerHighest,
+                colors.surface,
+                colors.surfaceContainerHighest,
+              ],
               begin: Alignment(-2 + 4 * _shimmer.value, -1),
               end: Alignment(4 * _shimmer.value, 1),
             ),

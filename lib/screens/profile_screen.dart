@@ -9,7 +9,10 @@ class ProfileScreen extends StatelessWidget {
   final AppState state;
 
   void _edit(BuildContext context) {
-    showDialog<void>(context: context, builder: (_) => _EditProfile(state: state));
+    showDialog<void>(
+      context: context,
+      builder: (_) => _EditProfile(state: state),
+    );
   }
 
   @override
@@ -22,7 +25,11 @@ class ProfileScreen extends StatelessWidget {
           const SizedBox(height: 8),
           const Text('Переглядайте та змінюйте контактні дані.'),
           const SizedBox(height: 20),
-          ProfileWidget(user: state.currentUser, isCompact: constraints.maxWidth < 520, onEditPressed: () => _edit(context)),
+          ProfileWidget(
+            user: state.currentUser,
+            isCompact: constraints.maxWidth < 520,
+            onEditPressed: () => _edit(context),
+          ),
         ],
       ),
     );
@@ -72,18 +79,31 @@ class _EditProfileState extends State<_EditProfile> {
       child: Column(
         mainAxisSize: MainAxisSize.min,
         children: [
-          TextField(controller: _name, decoration: const InputDecoration(labelText: 'Ім’я')),
-          TextField(controller: _email, keyboardType: TextInputType.emailAddress, decoration: const InputDecoration(labelText: 'Email')),
+          TextField(
+            controller: _name,
+            decoration: const InputDecoration(labelText: 'Ім’я'),
+          ),
+          TextField(
+            controller: _email,
+            keyboardType: TextInputType.emailAddress,
+            decoration: const InputDecoration(labelText: 'Email'),
+          ),
           if (_error case final message?)
             Padding(
               padding: const EdgeInsets.only(top: 10),
-              child: Text(message, style: TextStyle(color: Theme.of(context).colorScheme.error)),
+              child: Text(
+                message,
+                style: TextStyle(color: Theme.of(context).colorScheme.error),
+              ),
             ),
         ],
       ),
     ),
     actions: [
-      TextButton(onPressed: () => Navigator.of(context).pop(), child: const Text('Скасувати')),
+      TextButton(
+        onPressed: () => Navigator.of(context).pop(),
+        child: const Text('Скасувати'),
+      ),
       CustomButton(text: 'Зберегти', onPressed: _save),
     ],
   );

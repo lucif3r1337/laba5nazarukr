@@ -29,10 +29,19 @@ class _AnimatedCounterState extends State<AnimatedCounter>
   void initState() {
     super.initState();
     _value = widget.initialValue;
-    _controller = AnimationController(vsync: this, duration: widget.animationDuration);
+    _controller = AnimationController(
+      vsync: this,
+      duration: widget.animationDuration,
+    );
     _pulse = TweenSequence<double>([
       TweenSequenceItem(tween: Tween(begin: 1.0, end: 1.13), weight: 35),
-      TweenSequenceItem(tween: Tween(begin: 1.13, end: 1.0).chain(CurveTween(curve: Curves.easeOutBack)), weight: 65),
+      TweenSequenceItem(
+        tween: Tween(
+          begin: 1.13,
+          end: 1.0,
+        ).chain(CurveTween(curve: Curves.easeOutBack)),
+        weight: 65,
+      ),
     ]).animate(_controller);
   }
 
@@ -64,8 +73,12 @@ class _AnimatedCounterState extends State<AnimatedCounter>
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final maxed = _value == widget.maxValue;
-    final color = maxed ? theme.colorScheme.tertiary : widget.primaryColor ?? theme.colorScheme.primary;
-    final duration = MediaQuery.disableAnimationsOf(context) ? Duration.zero : widget.animationDuration;
+    final color = maxed
+        ? theme.colorScheme.tertiary
+        : widget.primaryColor ?? theme.colorScheme.primary;
+    final duration = MediaQuery.disableAnimationsOf(context)
+        ? Duration.zero
+        : widget.animationDuration;
     return Column(
       mainAxisSize: MainAxisSize.min,
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -79,17 +92,28 @@ class _AnimatedCounterState extends State<AnimatedCounter>
                 child: AnimatedDefaultTextStyle(
                   duration: duration,
                   style: theme.textTheme.displaySmall!.copyWith(color: color),
-                  child: Text('$_value', semanticsLabel: 'Значення $_value з ${widget.maxValue}'),
+                  child: Text(
+                    '$_value',
+                    semanticsLabel: 'Значення $_value з ${widget.maxValue}',
+                  ),
                 ),
               ),
             ),
-            PressBounce(child: IconButton.filledTonal(
-              tooltip: 'Зменшити', onPressed: _value == 0 ? null : () => _change(-1), icon: const Icon(Icons.remove),
-            )),
+            PressBounce(
+              child: IconButton.filledTonal(
+                tooltip: 'Зменшити',
+                onPressed: _value == 0 ? null : () => _change(-1),
+                icon: const Icon(Icons.remove),
+              ),
+            ),
             const SizedBox(width: 6),
-            PressBounce(child: IconButton.filled(
-              tooltip: 'Збільшити', onPressed: maxed ? null : () => _change(1), icon: const Icon(Icons.add),
-            )),
+            PressBounce(
+              child: IconButton.filled(
+                tooltip: 'Збільшити',
+                onPressed: maxed ? null : () => _change(1),
+                icon: const Icon(Icons.add),
+              ),
+            ),
           ],
         ),
         const SizedBox(height: 12),
@@ -98,7 +122,10 @@ class _AnimatedCounterState extends State<AnimatedCounter>
           duration: duration,
           curve: Curves.easeOutCubic,
           builder: (context, progress, _) => LinearProgressIndicator(
-            value: progress, color: color, minHeight: 8, borderRadius: BorderRadius.circular(6),
+            value: progress,
+            color: color,
+            minHeight: 8,
+            borderRadius: BorderRadius.circular(6),
             semanticsLabel: 'Прогрес лічильника',
           ),
         ),
@@ -129,7 +156,8 @@ class _PressBounceState extends State<PressBounce> {
     onPointerCancel: (_) => _setPressed(false),
     child: AnimatedScale(
       duration: MediaQuery.disableAnimationsOf(context)
-          ? Duration.zero : const Duration(milliseconds: 150),
+          ? Duration.zero
+          : const Duration(milliseconds: 150),
       curve: _pressed ? Curves.easeOut : Curves.easeOutBack,
       scale: _pressed ? .94 : 1,
       child: widget.child,

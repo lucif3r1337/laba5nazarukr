@@ -9,7 +9,9 @@ import 'package:atelier_widgets/widgets/profile_widget.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 
-Widget shell(Widget child) => MaterialApp(home: Scaffold(body: Center(child: child)));
+Widget shell(Widget child) => MaterialApp(
+  home: Scaffold(body: Center(child: child)),
+);
 
 void main() {
   test('state validates updates and tracks totals and favorites', () {
@@ -30,12 +32,20 @@ void main() {
     expect(state.isFavorite(product), isFalse);
   });
 
-  testWidgets('button renders, invokes callback and disables during loading', (tester) async {
+  testWidgets('button renders, invokes callback and disables during loading', (
+    tester,
+  ) async {
     var hits = 0;
-    await tester.pumpWidget(shell(CustomButton(text: 'Дія', onPressed: () => hits++)));
+    await tester.pumpWidget(
+      shell(CustomButton(text: 'Дія', onPressed: () => hits++)),
+    );
     await tester.tap(find.text('Дія'));
     expect(hits, 1);
-    await tester.pumpWidget(shell(CustomButton(text: 'Дія', isLoading: true, onPressed: () => hits++)));
+    await tester.pumpWidget(
+      shell(
+        CustomButton(text: 'Дія', isLoading: true, onPressed: () => hits++),
+      ),
+    );
     expect(find.byType(CircularProgressIndicator), findsOneWidget);
     await tester.tap(find.text('Дія'));
     expect(hits, 1);
@@ -44,25 +54,46 @@ void main() {
   testWidgets('profile renders both layouts', (tester) async {
     const user = User(name: 'Роман Назарук', email: 'r@example.com');
     for (final compact in [false, true]) {
-      await tester.pumpWidget(shell(ProfileWidget(user: user, isCompact: compact)));
+      await tester.pumpWidget(
+        shell(ProfileWidget(user: user, isCompact: compact)),
+      );
       expect(find.text(user.email), findsOneWidget);
       expect(find.text('РН'), findsOneWidget);
     }
   });
 
-  testWidgets('counter reaches its maximum and blocks an extra increment', (tester) async {
-    await tester.pumpWidget(shell(const AnimatedCounter(initialValue: 1, maxValue: 2)));
+  testWidgets('counter reaches its maximum and blocks an extra increment', (
+    tester,
+  ) async {
+    await tester.pumpWidget(
+      shell(const AnimatedCounter(initialValue: 1, maxValue: 2)),
+    );
     await tester.tap(find.byTooltip('Збільшити'));
     await tester.pumpAndSettle();
     expect(find.text('2'), findsOneWidget);
-    expect(tester.widget<IconButton>(find.widgetWithIcon(IconButton, Icons.add)).onPressed, isNull);
+    expect(
+      tester
+          .widget<IconButton>(find.widgetWithIcon(IconButton, Icons.add))
+          .onPressed,
+      isNull,
+    );
   });
 
-  testWidgets('product zoom opens and favorite can be toggled by swipe', (tester) async {
+  testWidgets('product zoom opens and favorite can be toggled by swipe', (
+    tester,
+  ) async {
     var favorites = 0;
-    await tester.pumpWidget(shell(SizedBox(width: 300, child: ProductCard(
-      product: demoProducts.first, onFavoriteToggle: () => favorites++,
-    ))));
+    await tester.pumpWidget(
+      shell(
+        SizedBox(
+          width: 300,
+          child: ProductCard(
+            product: demoProducts.first,
+            onFavoriteToggle: () => favorites++,
+          ),
+        ),
+      ),
+    );
     await tester.tap(find.byType(ProductArt));
     await tester.pumpAndSettle();
     expect(find.byType(InteractiveViewer), findsOneWidget);
@@ -74,7 +105,9 @@ void main() {
     expect(find.byType(ProductCard), findsOneWidget);
   });
 
-  testWidgets('catalog, favorite filter and cart share app state', (tester) async {
+  testWidgets('catalog, favorite filter and cart share app state', (
+    tester,
+  ) async {
     await tester.pumpWidget(const AtelierApp());
     await tester.tap(find.text('Перейти до каталогу'));
     await tester.pumpAndSettle();
